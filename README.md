@@ -1,5 +1,7 @@
 # 🚀 João Dev | Portfólio Full Stack
 
+[![CI](https://github.com/JoaoEmanoell/Joao_portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/JoaoEmanoell/Joao_portfolio/actions/workflows/ci.yml)
+
 ![Python](https://img.shields.io/badge/Python-3.12-blue)
 ![Django](https://img.shields.io/badge/Django-5.2-green)
 ![Docker](https://img.shields.io/badge/Docker-Enabled-blue)
