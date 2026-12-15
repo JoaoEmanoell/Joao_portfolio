@@ -1,0 +1,4 @@
+Faça backup. Copie templates e static para a pasta joao_portfolio, substituindo arquivos. Não substitua o banco. Não precisa de migrate.
+Português padrão; EN salvo no navegador. Traduções de conteúdo cadastrado desconhecido podem ser adicionadas ao dicionário em static/js/language.js.
+Escala Pro: captura real recuperada de conversa anterior. SGE e Carros: capas de texto até obter capturas reais.
+Links: cadastre endereços confirmados no campo demo pelo admin Django; Escala Pro tinha https://joaoell.pythonanywhere.com/ em captura anterior, mas disponibilidade atual não confirmada. Não incluímos links não verificados automaticamente.

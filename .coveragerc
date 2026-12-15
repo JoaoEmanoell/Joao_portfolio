@@ -1,0 +1,9 @@
+[run]
+source = core
+omit =
+    */migrations/*
+    */tests.py
+
+[report]
+show_missing = True
+precision = 2

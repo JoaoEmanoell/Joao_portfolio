@@ -1,0 +1,49 @@
+name: CI - Portfolio Django
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+
+    env:
+      DJANGO_DEBUG: "1"
+      DJANGO_SECRET_KEY: "ci-test-key-not-for-production"
+      DJANGO_ALLOWED_HOSTS: "localhost,127.0.0.1"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependências
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+
+      - name: Verificar Django
+        run: python manage.py check
+
+      - name: Verificar migrações
+        run: python manage.py makemigrations --check --dry-run
+
+      - name: Flake8
+        run: python -m flake8
+
+      - name: Coletar arquivos estáticos
+        run: python manage.py collectstatic --noinput
+
+      - name: Executar testes
+        run: python -m coverage run manage.py test
+
+      - name: Verificar cobertura
+        run: python -m coverage report --fail-under=95

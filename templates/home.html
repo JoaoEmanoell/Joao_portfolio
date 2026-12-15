@@ -1,0 +1,720 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="description"
+          content="Portfólio de João Emanoel, desenvolvedor Python e Django.">
+
+    <meta name="theme-color" content="#030819">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="João Dev | Desenvolvedor Python">
+
+    <title>João Dev | Portfólio</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+.certificate-btn {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 18px;
+    padding: 10px 16px;
+    border: 1px solid #60a5fa;
+    border-radius: 8px;
+    color: #93c5fd;
+    background: rgba(59, 130, 246, 0.08);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.certificate-btn:hover {
+    background: rgba(59, 130, 246, 0.2);
+    color: #fff;
+    transform: translateY(-2px);
+}
+    </style>
+
+    <!-- JavaScript -->
+    <script defer src="{% static 'js/main.js' %}"></script>
+    <script defer src="{% static 'js/language.js' %}"></script>
+</head>
+
+<body>
+
+    <!-- Fundo estrelado -->
+    <canvas id="stars" aria-hidden="true"></canvas>
+
+    <!-- Cabeçalho -->
+    <header>
+
+        <a class="brand" href="#inicio">
+            <span>✦</span> JOÃO<span>.DEV</span>
+        </a>
+
+        <!-- Menu de navegação -->
+        <nav aria-label="Navegação">
+            <a href="#sobre"><span data-en="About">Sobre</span></a>
+            <a href="#skills"><span data-en="Skills">Habilidades</span></a>
+            <a href="#projetos"><span data-en="Projects">Projetos</span></a>
+            <a href="#contato"><span data-en="Contact">Contato</span></a>
+        </nav>
+
+        <!-- Redes sociais -->
+        <div class="header-socials">
+ <div class="language-switch" aria-label="Idioma / Language"><button type="button" data-lang="pt" aria-pressed="true">PT</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+
+            <a class="social"
+               href="https://www.linkedin.com/in/jo%C3%A3o-emanoel-lopes-1685241a2/"
+               target="_blank"
+               rel="noopener noreferrer">
+                LinkedIn ↗
+            </a>
+
+            <a class="social"
+               href="{% if profile.github %}{{ profile.github }}{% else %}#contato{% endif %}">
+                GitHub ↗
+            </a>
+
+        </div>
+
+    </header>
+
+    <main>
+
+        <!-- ========================================
+             INÍCIO
+        ========================================= -->
+        <section class="hero" id="inicio">
+
+            <div class="portal" aria-hidden="true"></div>
+
+            <div class="hero-copy">
+
+                <span class="eyebrow">
+                    ✧ &nbsp; PORTFÓLIO DE DESENVOLVEDOR
+                </span>
+
+                <h1>
+                    <span data-en="Turning ideas into">Transformando ideias em</span>
+                    <em><span data-en="digital solutions.">soluções digitais.</span></em>
+                </h1>
+
+                <p data-hero>
+                    Olá, sou {{ profile.name|default:'João Emanoel' }}.
+                    {{ profile.headline|default:'Desenvolvedor Python' }},
+                    com foco em aplicações web, APIs e automação.
+                </p>
+
+                <div class="buttons">
+
+                    <a class="button" href="#projetos">
+                        <span data-en="Explore projects">Explorar projetos</span> <span>↗</span>
+                    </a>
+
+                    <a class="button outline"
+                        href="{% static 'docs/curriculo.pdf' %}"
+                        target="_blank"
+                        rel="noopener noreferrer">
+
+                            <span data-en="View resume">Ver currículo</span>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Órbita de tecnologias -->
+            <div class="orbit" aria-hidden="true">
+
+                <div class="ring r1"></div>
+                <div class="ring r2"></div>
+                <div class="ring r3"></div>
+
+                <div class="nucleus">
+                    &lt;/&gt;
+                </div>
+
+                <span class="tech t1">
+                    Py
+                    <small>Python</small>
+                </span>
+
+                <span class="tech t2">
+                    dj
+                    <small>Django</small>
+                </span>
+
+                <span class="tech t3">
+                    SQL
+                    <small>Database</small>
+                </span>
+
+                <span class="tech t4">
+                    Git
+                    <small><span data-en="Version control">Versionamento</span></small>
+                </span>
+
+                <span class="tech t5">
+                    ▦
+                    <small>Docker</small>
+                </span>
+
+                <span class="tech t6">
+                    JS
+                    <small>JavaScript</small>
+                </span>
+
+            </div>
+
+            <a class="scroll" href="#sobre">
+                ↓ &nbsp; DESCUBRA MAIS
+            </a>
+
+        </section>
+
+        <!-- ========================================
+             SOBRE MIM
+        ========================================= -->
+        <section id="sobre" class="section">
+
+            <span class="kicker"><span data-en="01 / PROFILE">01 / PERFIL</span></span>
+
+            <h2><span data-en="About">Sobre</span> <em><span data-en="me">mim</span></em></h2>
+
+            <div class="about-grid">
+
+                <!-- Perfil -->
+                <div class="glass portrait">
+
+                    <div class="portrait-ring">
+
+                        {% if profile.photo %}
+
+                            <img src="{{ profile.photo.url }}"
+                                alt="{{ profile.name }}"
+                                class="profile-photo">
+
+                        {% else %}
+
+                            <strong>JE</strong>
+
+                        {% endif %}
+
+                    </div>
+
+                    <span>
+                        {{ profile.name|default:'João Emanoel' }}
+                    </span>
+
+                    <small data-dynamic data-en="{{ profile.headline_en }}">
+                        {{ profile.headline }}
+                    </small>
+
+                </div>
+
+                <!-- Descrição -->
+                <div>
+
+                    <p class="lead" data-dynamic data-en="{{ profile.bio_en }}">
+                        {{ profile.bio }}
+                    </p>
+
+                    <p>
+                        <span data-en="I focus on building systems with clear business rules, API integration, databases and automated tests.">Meu foco é construir sistemas com regras de negócio claras, integração de APIs, bancos de dados e testes automatizados.</span>
+                    </p>
+
+                    <!-- Indicadores -->
+                    <div class="metrics">
+
+                        <div class="glass">
+                            <strong>{{ projects.count }}</strong>
+                            <span data-en="Projects">Projetos</span>
+                        </div>
+
+                        <div class="glass">
+                            <strong>{{ skills.count }}</strong>
+                            <span data-en="Technologies">Tecnologias</span>
+                        </div>
+
+                        <div class="glass">
+                            <strong>{{ certificates.count }}</strong>
+                            <span data-en="Published certificates">Certificados publicados</span>
+                        </div>
+
+                    </div>
+
+                    <!-- Botões -->
+                    <div class="buttons">
+
+                        {% if profile.resume_url %}
+
+                            <a class="button"
+                               href="{{ profile.resume_url }}">
+                                Currículo ↗
+                            </a>
+
+                        {% endif %}
+
+                        <a class="button outline"
+                           href="https://www.linkedin.com/in/jo%C3%A3o-emanoel-lopes-1685241a2/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            LinkedIn ↗
+                        </a>
+
+                        <a class="button outline" href="#contato">
+                            <span data-en="Let’s talk">Vamos conversar</span>
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ========================================
+             MINHA STACK - ESCALAÇÃO 4-3-3
+        ========================================= -->
+        <section id="skills" class="section">
+
+            <span class="kicker"><span data-en="02 / TECHNOLOGIES">02 / TECNOLOGIAS</span></span>
+
+            <h2><span data-en="My">Minha</span> <em>stack</em></h2>
+
+            <div class="stack-board" id="stack-board">
+
+                <!-- Cabeçalho da escalação -->
+                <div class="stack-heading">
+
+                    <div>
+                        <span><span data-en="JOÃO.DEV • LINEUP">JOÃO.DEV • ESCALAÇÃO</span></span>
+                        <h3><span data-en="My stack on the pitch">Minha stack em campo</span></h3>
+                    </div>
+
+                    <strong>4-3-3</strong>
+
+                </div>
+
+                <!-- Etapa atual da apresentação -->
+                <div class="stack-status" aria-live="polite">
+                    Escalação completa
+                </div>
+
+                <div class="stack-layout">
+
+                    <!-- Campo de futebol -->
+                    <div class="stack-field" id="stack-field">
+
+                        <svg viewBox="0 0 600 500"
+                             preserveAspectRatio="none"
+                             aria-hidden="true">
+
+                            <g fill="none"
+                               stroke="currentColor"
+                               stroke-width="1.5">
+
+                                <!-- Limites do campo -->
+                                <rect x="12"
+                                      y="12"
+                                      width="576"
+                                      height="476"
+                                      rx="3"/>
+
+                                <!-- Linha central -->
+                                <path d="M12 250H588"/>
+
+                                <!-- Círculo central -->
+                                <circle cx="300"
+                                        cy="250"
+                                        r="65"/>
+
+                                <!-- Áreas do campo -->
+                                <path d="
+                                    M150 12V85H450V12
+                                    M225 12V40H375V12
+                                    M150 488V415H450V488
+                                    M225 488V460H375V488
+                                "/>
+
+                                <!-- Marca central -->
+                                <circle cx="300"
+                                        cy="250"
+                                        r="2"/>
+
+                            </g>
+
+                        </svg>
+
+                        <!-- Tecnologias titulares -->
+                        <div class="stack-players"></div>
+
+                    </div>
+
+                    <!-- Banco de reservas -->
+                    <aside class="stack-bench">
+
+                        <h4><span data-en="SUBSTITUTES">BANCO DE RESERVAS</span></h4>
+
+                        <div class="stack-reserves"></div>
+
+                    </aside>
+
+                </div>
+
+                <!-- Controles da apresentação -->
+                <div class="stack-controls" hidden>
+
+                    <button type="button" data-action="prev">
+                        <span data-en="‹ Previous">‹ Anterior</span>
+                    </button>
+
+                    <div class="stack-dots"></div>
+
+                    <button type="button" data-action="next">
+                        <span data-en="Next ›">Próximo ›</span>
+                    </button>
+
+                    <button type="button"
+                            data-action="replay"
+                            aria-label="Repetir apresentação">
+                        ↻
+                    </button>
+
+                </div>
+
+                <!-- Tecnologias cadastradas no Django -->
+                <div class="stack-source skills">
+
+                    {% for item in skills %}
+
+                        <article class="glass skill"
+                                 data-name="{{ item.title }}"
+                                 data-description="{{ item.description }}">
+
+                            <h3 data-dynamic data-en="{{ item.title_en }}">
+                                {{ item.title }}
+                            </h3>
+
+                            <p data-dynamic data-en="{{ item.description_en }}">{{ item.description }}</p>
+
+                        </article>
+
+                    {% empty %}
+
+                        <p><span data-en="Skills being updated.">Habilidades em atualização.</span></p>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ========================================
+             PROJETOS
+        ========================================= -->
+        <section id="projetos" class="section">
+
+            <span class="kicker"><span data-en="03 / WORK">03 / TRABALHOS</span></span>
+
+            <h2><span data-en="Projects">Projetos</span> <em><span data-en="selected">selecionados</span></em></h2>
+
+            <div class="projects">
+
+                {% for item in projects %}
+
+                    <article class="glass project">
+
+                        <!-- Capa do projeto -->
+                        <div class="project-art">
+
+                            <span>0{{ forloop.counter }}</span>
+
+                            {% if item.title == 'Escala Pro' %}
+
+    <img src="{% static 'img/projects/escala.webp' %}"
+         alt="Escala Pro"
+         loading="lazy">
+
+{% elif item.title == 'SGE' %}
+
+    <img src="{% static 'img/projects/sge.webp' %}"
+         alt="SGE"
+         loading="lazy">
+
+{% elif 'AutoMotors' in item.title %}
+
+    <img src="{% static 'img/projects/carros.webp' %}"
+         alt="AutoMotors"
+         loading="lazy">
+
+{% else %}
+
+    <strong data-dynamic data-en="{{ item.title_en }}">
+        {{ item.title }}
+    </strong>
+
+{% endif %}
+
+                            <div class="art-ring"></div>
+
+                        </div>
+
+                        <!-- Informações do projeto -->
+                        <div class="project-body">
+
+                            <span class="kicker" data-dynamic data-en="{{ item.tags_en }}">
+                                {{ item.tags }}
+                            </span>
+
+                            <h3 data-dynamic data-en="{{ item.title_en }}">
+                                {{ item.title }}
+                            </h3>
+
+                            <p data-dynamic data-en="{{ item.description_en }}">
+                            {{ item.description }}
+                        </p>
+
+{% if item.demo_username and item.demo_password %}
+
+    <div class="demo-access">
+
+        <strong data-en="🔐 Demo access">
+            🔐 Acesso para demonstração
+        </strong>
+
+        <div>
+            <b data-en="Username:">Usuário:</b>
+            {{ item.demo_username }}
+        </div>
+
+        <div>
+            <b data-en="Password:">Senha:</b>
+            {{ item.demo_password }}
+        </div>
+
+    </div>
+
+{% endif %}
+
+                            <div class="buttons">
+
+                                {% if item.url %}
+
+                                    <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">
+                                        <span data-en="Source code ↗">Código ↗</span>
+                                    </a>
+
+                                {% endif %}
+
+                                {% if item.demo %}
+
+                                    <a href="{{ item.demo }}" target="_blank" rel="noopener noreferrer">
+                                        <span data-en="Visit website ↗">Acessar sistema ↗</span>
+                                    </a>
+
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                {% empty %}
+
+                    <p><span data-en="Projects being updated.">Projetos em atualização.</span></p>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        <!-- ========================================
+             EXPERIÊNCIA PROFISSIONAL
+        ========================================= -->
+        {% if experiences %}
+
+            <section class="section">
+
+                <span class="kicker"><span data-en="04 / JOURNEY">04 / TRAJETÓRIA</span></span>
+
+                <h2><span data-en="Experience">Experiência</span></h2>
+
+                {% for item in experiences %}
+
+                    <article class="glass entry timeline">
+
+                        <h3 data-dynamic data-en="{{ item.title_en }}">{{ item.title }}</h3>
+
+                        <p data-dynamic data-en="{{ item.description_en }}">{{ item.description }}</p>
+
+                    </article>
+
+                {% endfor %}
+
+            </section>
+
+        {% endif %}
+
+        <!-- ========================================
+             CERTIFICADOS
+        ========================================= -->
+        {% if certificates %}
+
+            <section class="section">
+
+                <span class="kicker"><span data-en="05 / LEARNING">05 / APRENDIZADO</span></span>
+
+                <h2><span data-en="Certificates">Certificados</span></h2>
+
+                <div class="projects">
+
+                    {% for item in certificates %}
+
+                        <article class="glass entry">
+
+                            <h3 data-dynamic data-en="{{ item.title_en }}">
+                                {{ item.title }}
+                            </h3>
+
+                            <p data-dynamic data-en="{{ item.description_en }}">
+                                {{ item.description }}
+                            </p>
+
+                            {% if item.certificate_file %}
+
+                                <a href="{{ item.certificate_file.url }}"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   class="certificate-btn"
+                                   data-dynamic
+                                   data-en="View certificate ↗">
+                                    Visualizar certificado ↗
+                                </a>
+
+                            {% elif item.url %}
+
+                                <a href="{{ item.url }}"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   class="certificate-btn"
+                                   data-dynamic
+                                   data-en="View certificate ↗">
+                                    Visualizar certificado ↗
+                                </a>
+
+                            {% endif %}
+
+                        </article>
+
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+        {% endif %}
+
+        <!-- ========================================
+                    CONTATO
+        ========================================= -->
+        <section id="contato" class="section contact">
+
+            <!-- Informações de contato -->
+            <div>
+
+                <span class="kicker">
+                    <span data-en="06 / CONNECTION">06 / CONEXÃO</span>
+                </span>
+
+                <h2>
+                    <span data-en="Let's">Vamos</span>
+                    <em><span data-en="talk?">conversar?</span></em>
+                </h2>
+
+                <p>
+                    <span data-en="Open to opportunities and new projects.">
+                        Aberto a oportunidades e novos projetos.
+                    </span>
+                </p>
+
+                <a href="https://www.linkedin.com/in/jo%C3%A3o-emanoel-lopes-1685241a2/"
+                target="_blank"
+                rel="noopener noreferrer">
+                    LinkedIn ↗
+                </a>
+
+                {% if profile.email %}
+
+                    <p>
+                        <a href="mailto:{{ profile.email }}">
+                            {{ profile.email }}
+                        </a>
+                    </p>
+
+                {% endif %}
+
+                <!-- Download do currículo -->
+                <a class="button outline"
+                href="{% static 'docs/curriculo.pdf' %}"
+                download="Joao_Emanoel_Lopes_Curriculo.pdf">
+
+                    <span data-en="Download resume">
+                        Baixar currículo
+                    </span> ↓
+
+                </a>
+
+            </div>
+
+            <!-- Formulário de contato -->
+            <form class="glass entry"
+                  method="post"
+                  action="/#contato">
+
+                {% csrf_token %}
+
+                {% for message in messages %}
+
+                    <p role="status">{{ message }}</p>
+
+                {% endfor %}
+
+                {{ form.as_p }}
+
+                <button class="button" type="submit">
+                    <span data-en="Send message ↗">Enviar mensagem ↗</span>
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <!-- ========================================
+         RODAPÉ
+    ========================================= -->
+    <footer>
+
+        © {% now 'Y' %} João Dev · Desenvolvido com Python e Django.
+
+    </footer>
+
+</body>
+
+</html>
