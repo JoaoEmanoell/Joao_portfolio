@@ -4,6 +4,7 @@ from django.views.decorators.http import require_http_methods
 from django.utils import timezone
 from .models import Profile, Item
 from .forms import ContactForm
+from .services import send_contact_email
 
 
 @require_http_methods(['GET', 'POST'])
@@ -19,8 +20,11 @@ def home(request):
                 'Aguarde um minuto antes de enviar novamente.',
             )
         else:
-            form.save()
+            contact = form.save()
             request.session['last_contact'] = now
+
+            send_contact_email(contact)
+
             messages.success(request, 'Mensagem recebida!')
 
             return redirect('/#contato')
