@@ -30,8 +30,9 @@ class Item(models.Model):
     demo_password = models.CharField(max_length=100, blank=True)
     certificate_file = models.FileField(
         upload_to='certificates/',
+        max_length=500,
         blank=True,
-        null=True
+        null=True,
     )
     TYPES = [('project', 'Projeto'), ('skill', 'Habilidade'),
              ('certificate', 'Certificado'), ('experience', 'Experiência')]

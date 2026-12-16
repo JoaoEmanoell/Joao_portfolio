@@ -3,6 +3,7 @@ source = core
 omit =
     */migrations/*
     */tests.py
+    */test_*.py
 
 [report]
 show_missing = True

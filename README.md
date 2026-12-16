@@ -4,20 +4,21 @@
 
 ![Python](https://img.shields.io/badge/Python-3.12-blue)
 ![Django](https://img.shields.io/badge/Django-5.2-green)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Enabled-4169E1)
 ![Docker](https://img.shields.io/badge/Docker-Enabled-blue)
+![Cloudinary](https://img.shields.io/badge/Cloudinary-Enabled-3448C5)
+![Brevo](https://img.shields.io/badge/Brevo-Email-green)
 ![Coverage](https://img.shields.io/badge/Coverage-100%25-brightgreen)
-![Tests](https://img.shields.io/badge/Tests-14%20Passed-brightgreen)
+![Tests](https://img.shields.io/badge/Tests-28%20Passed-brightgreen)
 ![Flake8](https://img.shields.io/badge/Flake8-Passed-brightgreen)
 
 ## 📌 Sobre o projeto
 
-Portfólio profissional desenvolvido com Python e Django,
-com foco na apresentação de projetos, competências
-técnicas, certificações e experiências profissionais.
+Portfólio profissional desenvolvido com Python e Django, com foco na apresentação de projetos, competências técnicas, certificações e experiências profissionais.
 
-O sistema possui uma interface moderna, responsiva,
-bilíngue e integrada a um painel administrativo para
-gerenciamento dinâmico de conteúdo.
+O sistema possui uma interface moderna, responsiva, bilíngue e integrada a um painel administrativo para gerenciamento dinâmico de conteúdo.
+
+A arquitetura contempla integração com serviços em nuvem, armazenamento remoto de mídias, banco de dados PostgreSQL, envio de e-mails transacionais, testes automatizados e integração contínua.
 
 ---
 
@@ -32,10 +33,13 @@ gerenciamento dinâmico de conteúdo.
 - Visualização de certificados em PDF.
 - Download de currículo.
 - Formulário de contato.
+- Envio automático de notificações por e-mail.
 - Armazenamento de mensagens no banco de dados.
 - Painel administrativo Django.
 - Upload de imagens e documentos.
-- Persistência de dados com volumes Docker.
+- Armazenamento remoto de mídias.
+- Suporte a SQLite e PostgreSQL.
+- Persistência de dados locais com volumes Docker.
 
 ---
 
@@ -43,13 +47,17 @@ gerenciamento dinâmico de conteúdo.
 
 ### Back-end
 
-- Python
-- Django
+- Python 3.12
+- Django 5.2
 - SQLite
+- PostgreSQL
+- Psycopg
+- DJ Database URL
 - Gunicorn
 - WhiteNoise
 - Pillow
 - Python Dotenv
+- Requests
 
 ### Front-end
 
@@ -58,6 +66,13 @@ gerenciamento dinâmico de conteúdo.
 - JavaScript
 - Design responsivo
 
+### Cloud e integrações
+
+- Neon — banco de dados PostgreSQL.
+- Cloudinary — armazenamento de imagens e documentos.
+- Brevo — envio de e-mails transacionais.
+- Render — plataforma prevista para hospedagem.
+
 ### DevOps e qualidade
 
 - Docker
@@ -65,8 +80,42 @@ gerenciamento dinâmico de conteúdo.
 - Git
 - GitHub Actions
 - Flake8
+- Autopep8
 - Coverage.py
 - Django TestCase
+- Unittest Mock
+
+---
+
+## 🏗️ Arquitetura
+
+O projeto utiliza uma arquitetura modular, separando responsabilidades de apresentação, regras de aplicação, persistência e integrações externas.
+
+    Navegador
+        |
+        v
+    Django + Gunicorn
+        |
+        |-- PostgreSQL / Neon
+        |-- Cloudinary
+        |-- Brevo API
+        |-- WhiteNoise
+        |
+        v
+    Templates + HTML + CSS + JavaScript
+
+### Ambientes
+
+| Recurso | Desenvolvimento local | Produção |
+|---|---|---|
+| Banco de dados | SQLite | PostgreSQL / Neon |
+| Mídias | Sistema de arquivos | Cloudinary |
+| Arquivos estáticos | Django / WhiteNoise | WhiteNoise |
+| Servidor | Django Runserver | Gunicorn |
+| E-mails | Opcional | Brevo API |
+| Infraestrutura | Docker ou ambiente virtual | Render (planejado) |
+
+O ambiente de testes utiliza SQLite em memória, armazenamento temporário e mocks para serviços externos.
 
 ---
 
@@ -77,12 +126,20 @@ gerenciamento dinâmico de conteúdo.
     │   └── workflows/
     │       └── ci.yml
     ├── app/
+    │   ├── settings.py
+    │   ├── settings_test.py
+    │   ├── urls.py
+    │   ├── asgi.py
+    │   └── wsgi.py
     ├── core/
     │   ├── management/
     │   ├── migrations/
     │   ├── admin.py
     │   ├── forms.py
     │   ├── models.py
+    │   ├── services.py
+    │   ├── storage.py
+    │   ├── test_storage.py
     │   ├── tests.py
     │   └── views.py
     ├── static/
@@ -105,8 +162,8 @@ gerenciamento dinâmico de conteúdo.
 
 ### 1. Clonar o repositório
 
-    git clone URL_DO_REPOSITORIO
-    cd joao_portfolio
+    git clone https://github.com/JoaoEmanoell/Joao_portfolio.git
+    cd Joao_portfolio
 
 ### 2. Criar o ambiente virtual
 
@@ -128,7 +185,9 @@ Gere uma chave secreta:
 
     python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
 
-Preencha o arquivo .env com a chave gerada.
+Preencha o arquivo `.env` com a chave gerada.
+
+Para desenvolvimento exclusivamente local, mantenha `DATABASE_URL` vazio e `USE_CLOUDINARY=0`.
 
 ### 6. Executar as migrações
 
@@ -146,23 +205,20 @@ Preencha o arquivo .env com a chave gerada.
 
     python manage.py runserver 8002
 
-Portfólio: http://localhost:8002/
-
-Administração: http://localhost:8002/admin/
+- Portfólio: http://localhost:8002/
+- Administração: http://localhost:8002/admin/
 
 ---
 
 ## 🐳 Executando com Docker
 
-Configure o arquivo .env antes de iniciar.
+Configure o arquivo `.env` antes de iniciar.
 
-### Construir a imagem
+Para execução exclusivamente local, mantenha o PostgreSQL remoto e o Cloudinary desativados.
 
-    docker compose build
+### Construir e iniciar
 
-### Iniciar o container
-
-    docker compose up -d
+    docker compose up --build -d
 
 ### Criar um superusuário
 
@@ -184,117 +240,64 @@ Configure o arquivo .env antes de iniciar.
 
     docker compose down
 
-Portfólio: http://localhost:8003/
+- Portfólio: http://localhost:8003/
+- Administração: http://localhost:8003/admin/
 
-Administração: http://localhost:8003/admin/
+Quando configurados para armazenamento local, o SQLite e as mídias são armazenados em um volume persistente.
 
-O banco de dados e as mídias são armazenados em um
-volume persistente.
-
-**Atenção:** não utilize docker compose down -v caso
-deseje preservar os dados.
+**Atenção:** não utilize `docker compose down -v` caso deseje preservar os dados locais.
 
 ---
 
-## 🧪 Testes automatizados
+## 🔐 Variáveis de ambiente
 
-O projeto possui 14 testes automatizados, abrangendo:
-
-- Models.
-- Views.
-- Formulários.
-- Painel administrativo.
-- Validação de dados.
-- Proteção CSRF.
-- Honeypot.
-- Limitação de envio por sessão.
-- Visibilidade de conteúdo.
-- Comando de população inicial.
-
-### Executar os testes
-
-    python manage.py test
-
-### Verificar a qualidade do código
-
-    python -m flake8
-
-### Executar testes com cobertura
-
-    python -m coverage run manage.py test
-    python -m coverage report -m
-
-### Gerar relatório HTML
-
-    python -m coverage html
-
-### Resultados atuais
-
-| Indicador | Resultado |
+| Variável | Finalidade |
 |---|---|
-| Testes automatizados | 14/14 |
-| Cobertura de instruções do core | 100% |
-| Instruções cobertas | 101/101 |
-| Violações Flake8 | 0 |
+| DJANGO_DEBUG | Modo de desenvolvimento |
+| DJANGO_SECRET_KEY | Chave secreta do Django |
+| DJANGO_ALLOWED_HOSTS | Hosts autorizados |
+| DJANGO_CSRF_TRUSTED_ORIGINS | Origens confiáveis |
+| DATABASE_URL | Conexão PostgreSQL |
+| DB_PATH | Caminho alternativo do SQLite |
+| MEDIA_ROOT | Diretório de mídias locais |
+| USE_CLOUDINARY | Ativação do armazenamento remoto |
+| CLOUDINARY_CLOUD_NAME | Identificação do ambiente Cloudinary |
+| CLOUDINARY_API_KEY | Chave de API Cloudinary |
+| CLOUDINARY_API_SECRET | Segredo de autenticação Cloudinary |
+| BREVO_API_KEY | Chave de API Brevo |
+| BREVO_SENDER_NAME | Nome do remetente |
+| BREVO_SENDER_EMAIL | E-mail do remetente |
+| CONTACT_RECIPIENT_EMAIL | Destinatário das mensagens |
 
-A cobertura considera a aplicação core, excluindo
-migrações e arquivos de testes.
-
----
-
-## 🔄 Integração contínua (CI)
-
-O projeto possui um workflow GitHub Actions configurado
-para executar automaticamente:
-
-- Instalação de dependências.
-- Verificação do Django.
-- Verificação de migrações.
-- Análise de código com Flake8.
-- Coleta de arquivos estáticos.
-- Testes automatizados.
-- Validação de cobertura mínima de 95%.
+As credenciais reais devem permanecer exclusivamente nas variáveis de ambiente e nunca devem ser publicadas no repositório.
 
 ---
 
-## 🔒 Segurança
+## ☁️ Integrações externas
 
-- Variáveis de ambiente.
-- Chave secreta fora do código-fonte.
-- Proteção CSRF.
-- Validação de formulários.
-- Honeypot contra spam.
-- Limitação de envio por sessão.
-- Configuração de cookies seguros em produção.
-- Container executado com usuário não root.
-- Banco de dados e mídias fora do versionamento.
+### Neon — PostgreSQL
 
-Para produção, é necessário configurar HTTPS,
-armazenamento persistente, entrega segura de mídias,
-limitação de requisições por IP e DEBUG desativado.
+O sistema permite alternar entre SQLite e PostgreSQL por meio de variáveis de ambiente.
 
----
+O PostgreSQL é utilizado para persistência remota dos dados do portfólio, incluindo perfil, projetos, habilidades, certificações e mensagens de contato.
 
-## 📊 Projetos apresentados
+### Cloudinary — Armazenamento
 
-| Projeto | Descrição |
-|---|---|
-| SGE | Sistema de Gestão de Estoque |
-| Escala Pro | Sistema de gerenciamento de escalas |
-| AutoMotors | Sistema de gestão de veículos |
+O projeto possui um backend de armazenamento personalizado, responsável por direcionar os arquivos conforme seu tipo:
 
----
+- Imagens: MediaCloudinaryStorage.
+- Certificados PDF: RawMediaCloudinaryStorage.
 
-## 👨‍💻 Desenvolvedor
+A integração permite manter as mídias disponíveis independentemente do sistema de arquivos do servidor de hospedagem.
 
-**João Emanoel Lopes**
+### Brevo — E-mails transacionais
 
-Desenvolvedor Back-end Python | Django | REST APIs |
-SQL | Docker
+O formulário de contato utiliza a API REST do Brevo para enviar notificações por e-mail.
 
-- GitHub: https://github.com/JoaoEmanoell
-- LinkedIn: https://www.linkedin.com/in/jo%C3%A3o-emanoel-lopes-1685241a2/
+Fluxo de funcionamento:
 
----
-
-Desenvolvido com Python e Django.
+1. Validação dos dados recebidos.
+2. Verificação das regras contra spam.
+3. Armazenamento da mensagem no banco de dados.
+4. Envio da notificação pela API do Brevo.
+5. Confirma

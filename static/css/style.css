@@ -1005,3 +1005,31 @@ nav {
     padding-top: 18px;
     align-self: flex-start;
 }
+.about-grid .glass:has(.portrait-ring) {
+    text-align: center;
+    padding: 24px 16px;
+}
+
+.about-grid .glass:has(.portrait-ring) small {
+    display: block;
+    text-align: center;
+    line-height: 1.6;
+    margin-top: 8px;
+}
+
+.portrait-ring {
+    margin: 0 auto 16px;
+}
+.about-grid .glass:has(.portrait-ring) {
+    box-sizing: border-box;
+    padding: 24px 16px;
+    text-align: center;
+}
+
+.about-grid .glass:has(.portrait-ring) small {
+    display: block;
+    width: 100%;
+    text-align: center;
+    overflow-wrap: break-word;
+    line-height: 1.6;
+}

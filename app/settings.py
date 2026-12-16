@@ -1,6 +1,7 @@
 import os
 from pathlib import Path
 from dotenv import load_dotenv
+import dj_database_url
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -86,15 +87,26 @@ WSGI_APPLICATION = 'app.wsgi.application'
 
 # Banco de dados
 
+# Database
+
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
         'NAME': os.getenv(
             'DB_PATH',
-            str(BASE_DIR / 'db.sqlite3')
+            str(BASE_DIR / 'db.sqlite3'),
         ),
     }
 }
+
+DATABASE_URL = os.getenv('DATABASE_URL', '')
+
+if DATABASE_URL:
+    DATABASES['default'] = dj_database_url.parse(
+        DATABASE_URL,
+        conn_max_age=0,
+        ssl_require=True,
+    )
 
 
 # Validação de senhas
@@ -167,3 +179,31 @@ BREVO_API_KEY = os.getenv('BREVO_API_KEY', '')
 BREVO_SENDER_NAME = os.getenv('BREVO_SENDER_NAME', 'JoaoDev')
 BREVO_SENDER_EMAIL = os.getenv('BREVO_SENDER_EMAIL', '')
 CONTACT_RECIPIENT_EMAIL = os.getenv('CONTACT_RECIPIENT_EMAIL', '')
+
+# Cloudinary
+
+CLOUDINARY_STORAGE = {
+    'CLOUD_NAME': os.getenv('CLOUDINARY_CLOUD_NAME', ''),
+    'API_KEY': os.getenv('CLOUDINARY_API_KEY', ''),
+    'API_SECRET': os.getenv('CLOUDINARY_API_SECRET', ''),
+}
+
+USE_CLOUDINARY = os.getenv('USE_CLOUDINARY', '0') == '1'
+
+STORAGES = {
+    'default': {
+        'BACKEND': (
+            'django.core.files.storage.FileSystemStorage'
+        ),
+    },
+    'staticfiles': {
+        'BACKEND': (
+            'whitenoise.storage.CompressedManifestStaticFilesStorage'
+        ),
+    },
+}
+
+if USE_CLOUDINARY:
+    STORAGES['default'] = {
+        'BACKEND': 'core.storage.PortfolioMediaStorage',
+    }
