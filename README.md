@@ -12,6 +12,18 @@
 ![Tests](https://img.shields.io/badge/Tests-28%20Passed-brightgreen)
 ![Flake8](https://img.shields.io/badge/Flake8-Passed-brightgreen)
 
+## 🌐 Acesse o portfólio
+
+🔗 [João Dev — Portfólio Online](https://joao-portfolio.onrender.com/)
+
+O projeto está publicado no Render, com PostgreSQL
+no Neon, armazenamento Cloudinary e integração Brevo.
+
+A hospedagem gratuita pode apresentar uma demora
+no primeiro acesso após períodos de inatividade.
+
+---
+
 ## 📌 Sobre o projeto
 
 Portfólio profissional desenvolvido com Python e Django, com foco na apresentação de projetos, competências técnicas, certificações e experiências profissionais.
