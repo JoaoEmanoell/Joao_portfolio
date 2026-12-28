@@ -22,12 +22,20 @@ class Command(BaseCommand):
             'Django',
             'SQL',
             'SQLite',
+            'PostgreSQL',
             'Docker',
             'Git',
+            'GitHub Actions',
             'HTML',
             'CSS',
             'JavaScript',
             'Django REST Framework',
+            'JWT',
+            'GroqCloud',
+            'Render',
+            'Neon',
+            'Webhooks',
+            'OpenAI SDK',
         ]
 
         for i, title in enumerate(skills):
