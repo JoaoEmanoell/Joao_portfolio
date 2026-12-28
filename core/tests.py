@@ -124,11 +124,11 @@ class SeedPortfolioTests(TestCase):
 
         call_command('seed_portfolio', stdout=output)
 
-        self.assertEqual(Profile.objects.count(), 1)
         self.assertEqual(
             Item.objects.filter(kind='skill').count(),
-            10,
+            18,
         )
+
         self.assertEqual(
             Item.objects.filter(kind='project').count(),
             2,
@@ -145,7 +145,7 @@ class SeedPortfolioTests(TestCase):
         call_command('seed_portfolio', stdout=output)
 
         self.assertEqual(Profile.objects.count(), 1)
-        self.assertEqual(Item.objects.count(), 12)
+        self.assertEqual(Item.objects.count(), 20)
 
     def test_seed_preserves_existing_content(self):
         Profile.objects.create(

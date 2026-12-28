@@ -38,11 +38,39 @@ document.querySelectorAll('.skill-icon').forEach(el => { el.textContent = techLa
   if (!source.length) return;
   const norm = s => s.trim().toLowerCase();
   const formation = [
-    ['SQLite',50,87,0], ['Git',13,65,1], ['Docker',38,68,1], ['SQL',62,68,1], ['JWT',87,65,1],
-    ['HTML',19,43,2], ['JavaScript',50,47,2], ['CSS',81,43,2],
-    ['Python',19,19,3], ['Django',50,13,3], ['Django REST Framework',81,19,3]
+    ['PostgreSQL',50,87,0],
+    ['Git',13,65,1],
+    ['Docker',38,68,1],
+    ['GitHub Actions',62,68,1],
+    ['JWT',87,65,1],
+
+    ['HTML',19,43,2],
+    ['JavaScript',50,47,2],
+    ['CSS',81,43,2],
+
+    ['Python',19,19,3],
+    ['Django',50,13,3],
+    ['Django REST Framework',81,19,3]
   ];
-  const icons = {python:'python',django:'django',sqlite:'sqlite',docker:'docker',git:'git',github:'github',html:'html5',css:'css3',javascript:'javascript',bootstrap:'bootstrap',streamlit:'streamlit',pandas:'pandas', 'django rest framework':'djangorest', 'docker compose':'docker', pythonanywhere:'pythonanywhere'};
+  const icons = {
+    python:'python',
+    django:'django',
+    sqlite:'sqlite',
+    postgresql:'postgresql',
+    docker:'docker',
+    git:'git',
+    github:'github',
+    'github actions':'githubactions',
+    html:'html5',
+    css:'css3',
+    javascript:'javascript',
+    bootstrap:'bootstrap',
+    streamlit:'streamlit',
+    pandas:'pandas',
+    'django rest framework':'djangorest',
+    'docker compose':'docker',
+    pythonanywhere:'pythonanywhere'
+  };
   const players = board.querySelector('.stack-players'), bench = board.querySelector('.stack-reserves');
   const cards = [];
   function card(item, pos) {
